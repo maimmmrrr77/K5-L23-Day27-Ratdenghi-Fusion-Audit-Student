@@ -18,7 +18,7 @@
   - `yaw_jump_deg: 90` (40/41 track có `max_yaw_jump_deg = 0,0°`, tách rõ outlier `sequence_03` track `2` nhảy `180,0°` ở f6–9).
   - `v_max_car_ms: 35` (tốc độ cặp frame bình thường trên toàn bộ 41 track ≤ `14,07 m/s`, tách rõ 2 trường hợp nhảy ID `84,46 m/s` và `84,44 m/s` ở `sequence_03` track `4` và `6` tại f11→12).
   - `no_support_frames: 3` (40/41 track luôn có ≥ 25 điểm LiDAR trên mặt đường; tách rõ box ma `sequence_04` track `90` có 0 điểm liên tiếp 8 frame f4–11).
-- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): Chưa mở ảnh CVAT do chưa hoàn tất bước T3 cùng P3 — sẽ cập nhật kết quả quan sát trực tiếp trên máy phụ trách `sequence_02` (hoặc lượt P3 phân công) trước mốc T5.
+- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): Đối chiếu kết quả xác nhận trên CVAT trong `ket-qua/audit_log.csv`: cờ `calib_step` tại `sequence_01` / f8 / track `4` / `cam03` (**đúng** — xe đỗ và xe chạy trên ảnh cùng lệch ~20 px, khớp số đo `18,7 px` vs `20,5 px`); cờ `size_drift` tại `sequence_01` / f15 / track `3` / `cam01` (**sai** — hộp vẫn ôm vừa thân xe trên ảnh, cho ra precision tập thực hành là `7/8`).
 - Một lần đổi ý khi thấy số liệu mới: Sau khi phân tích đầy đủ `track_health_01..04.csv` và tốc độ từng cặp frame, nhận thấy tốc độ bình thường tối đa chỉ `14,07 m/s` và góc quay từng bước đều `0,0°` ngoài 1 ca lật `180°`, nên đã siết chặt `v_max_car_ms` từ `50` xuống `35 m/s` và `yaw_jump_deg` từ `120°` xuống `90°`, đồng thời kiểm chứng lại trên `sequence_02` sạch vẫn ra `0` cờ giả.
 - Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: So sánh độ lệch trung vị (px) giữa nhóm **xe đỗ** và **xe chạy** trên cùng camera, cùng đoạn frame. Trên `sequence_01/cam03` đoạn f8–19, cả xe đỗ (`18,7 px`, track `5`: `29,9 px`) và xe chạy (`20,5 px`, track `7`: `21,7 px`) lệch gần như nhau (`+1,8 px`) → **calibration (`SNS`)**. Ngược lại, trên `sequence_03/cam05` đoạn f0–9, xe đỗ vẫn khớp (`1,9 px`, track `1`: `4,0 px`) còn xe chạy lệch mạnh (`12,5 px`, track `8`: `20,1 px`, hiệu `+10,6 px`, hệ số dốc `+1,98 px/(m/s)`) → **đồng bộ thời gian (`SNS`/`PRC`)**.
 
@@ -27,7 +27,8 @@
 - Các dòng đã ghi / phụ trách trong `ket-qua/`:
   - Hoàn thiện `ket-qua/thresholds.yaml` đủ 6 ngưỡng kèm `# lý do:` bằng số và giữ nguyên `calib_deg: 0.5`.
   - Xuất và phân tích phân bố 41 track từ `ket-qua/track_health_01..04.csv`.
-  - Bàn giao bảng so sánh xe đỗ / xe chạy 12 cặp `(sequence × camera)` và phân tích `sequence_02` sạch cho P2 đưa vào `ket-qua/check_report.md` và P4 lập `ket-qua/qc6.csv`. (Phần T4 trên `sequence_05` và slide 1, 3 sẽ bổ sung sau mốc `lock-d27`).
+  - Bàn giao bảng so sánh xe đỗ / xe chạy 12 cặp `(sequence × camera)` và cập nhật chứng minh `sequence_02` sạch cùng số đo đồng bộ `sequence_03/cam05` f0–9 (`1,9 px` vs `12,5 px`, hiệu `+10,6 px`, slope `+1,98 px/(m/s)`) vào `ket-qua/check_report.md`.
+  - Đọc kết quả hold-out `ket-qua/flags_holdout.csv` trên `sequence_05` với ngưỡng đã khóa tại tag `lock-d27`: phát hiện 3 cờ đều đúng — `calib_step` `cam01` f12–19 (`0,75°`, `calib_log.json` đổi `0° → 0,7°` tại f12, xe đỗ và xe chạy cùng lệch `11–16 px`, hiệu `-5,2..+0,3 px` → lỗi calibration `SNS`) và `implied_speed` track `3` (`95 m/s`), track `8` (`91 m/s`) tại f14→15 (tráo tọa độ `(18,91; -6,07) ↔ (14,28; 1,79)` → tráo ID `LBL`). Chuẩn bị số liệu cho Slide 1 và Slide 3.
 
 ## 4. Exit ticket (3 câu)
 

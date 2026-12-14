@@ -2,14 +2,15 @@
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| calib_step | | | | | | | |
-| moving_only | | | | | | | |
-| size_plausible | | | | | | | |
-| size_drift | | | | | | | |
-| implied_speed | | | | | | | |
-| no_support | | | | | | | |
+| calib_step | 01 | 1 | 1 | 1 | 0 | 1/1 | cam03 f8–19, 1,10° |
+| moving_only | 03 | 1 | 1 | 1 | 0 | 1/1 | cam05 f0–9, xe chạy − xe đỗ 9,7 px |
+| size_plausible | 04 | 1 | | | | | track 5 f0–19, l = 9,50 m |
+| size_drift | 01 | 1 | 1 | 0 | 1 | 0/1 | track 3 f10–19, trôi 25%; xem cam01 f15 thấy hộp vẫn vừa xe → báo nhầm |
+| implied_speed | 03 | 2 | 2 | 2 | 0 | 2/2 | track 4 và 6 f11–12, 84 m/s |
+| no_support | 04 | 1 | | | | | track 90 f4–11, < 10 điểm |
+| yaw_flip | 03 | 1 | 1 | 1 | 0 | 1/1 | track 2 f6–9, quay đầu |
 
-Sequence sạch (nếu có) và ngưỡng đã chỉnh vì nó:
+Sequence sạch (nếu có) và ngưỡng đã chỉnh vì nó: sequence_02 không có cờ nào với ngưỡng hiện tại (0/6 luật báo).
 
 Phân biệt đồng bộ và calibration: xe đỗ track 4 lệch 18,9 px, xe chạy track 7 lệch 21,7 px trên cam03 frame 8–19 (sequence_01; độ lệch trung vị mỗi track qua 12 frame).
 

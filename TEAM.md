@@ -14,7 +14,7 @@ Dùng bí danh `P1` đến `P5` trong cột `reviewer` của `ket-qua/audit_log.
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
 |   1 | Nguyễn Anh Tiến | 2A202603120 | tiennguyeniotd22@gmail.com | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | Lê Trung Sang | 2A202603125 | Chưa xác nhận | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
+|   2 | Lê Trung Sang | 2A202603125 | trungsangle123@gmail.com | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
 |   3 | Vũ Tuyết Trinh | 2A202603164 | vutuyettrinh2004@gmail.com | P3 | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt) |
 |   4 | Lương Hoàng Bảo Trân | 2A202603077 | Chưa xác nhận | P4 | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
 |   5 | Nguyễn Thị Ngọc Mai | 2A202603188 | Chưa xác nhận | P5 | Điều phối (giữ giờ, 5 slide) |

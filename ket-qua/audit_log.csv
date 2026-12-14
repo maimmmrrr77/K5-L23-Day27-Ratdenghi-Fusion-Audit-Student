@@ -1,1 +1,9 @@
 seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,8,4,cam03,P3,calib_step 1.10 deg,xe đỗ và xe chạy đều lệch như nhau khoảng 20 px -> lệch calibration
+sequence_01,15,3,cam01,P3,size_drift 25%,hộp vừa khít xe; không thấy phình to so với xe thật -> cờ sai
+sequence_03,5,8,cam05,P3,moving_only 9.7 px,xe đỗ khớp hộp; xe chạy bị hộp trượt ra sau thân xe -> lệch đồng bộ
+sequence_03,7,2,cam01,P3,yaw_flip,hướng cuboid quay ngược 180 độ so với hướng xe đi -> lỗi nhãn
+sequence_03,12,4,cam01,P3,implied_speed 84 m/s,ID 4 nhảy sang xe khác ở f12 -> tráo ID
+sequence_03,12,6,cam01,P3,implied_speed 84 m/s,ID 6 nhảy sang xe khác ở f12 (tráo với ID 4) -> tráo ID
+sequence_04,5,5,cam01,P3,size_plausible l=9.50 m,xe thật là xe con bình thường; hộp dài 9.5 m quá dài -> lỗi kích thước nhãn
+sequence_04,6,90,cam01,P3,no_support < 10 pts,hộp nằm trên đường trống; không có xe -> box ma
